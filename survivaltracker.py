@@ -98,7 +98,10 @@ print(tabulate(data_daily_ration, headers= headers_daily_ration, tablefmt="grid"
 print("[bold black on yellow]IMPORTANT SAFETY DISCLOSURES PLEASE READ [/]")
 
 #First water safety hazzards. 
-if daily_water_ration >= 6:
+if daily_water_ration >= 12: 
+    print("A daily water ration of " + str(daily_water_ration)+ " is past the range of healthy and trending towards unhealthy. Consuming 12 or more water bottles a day is purely excessive and will begin to damage your kidneys because of the excess your body is consuming. A 200lbs 6 foot 4 inch man in heavy intensity outdoor hikinig and camping situations only spends about 6 liters of water, if you are less than that, you should definatly not be drinking this much water.If you have extra that is good, but there is no need to drink this much water")
+
+elif daily_water_ration >= 6:
     print("A daily water ration of " + str(daily_water_ration) + " is a very healthy daily water bottle ration. In hiking situations it is expected to burn more water in sweat daily then usual, so it is often recommend to have 3+ liters of water to make sure you are able to survive the harsh conditions, great job packing!")
 elif 4 <= daily_water_ration < 6:
     print("A daily water ration of " + str(daily_water_ration) + " is a adequete maintance level for water intake. In hiking situations it is expected to burn more water in sweat and other activities than usual, you are right under this level. Please consider finding more water or you will find yourself often thirsty. More imporatntly at this level make sure you are properly rationing as if you are not you could be at risk of a lot of problems.")
@@ -106,7 +109,10 @@ else:
     print("A daily water ration of " + str(daily_water_ration) + " is [bold red on black]EXREMELY RISKY FOR ALL OUTDOOR ACTVITIES[/]. In outdoor camping situations it is expected to burn more water in sweat and other activities than usual, YOU ARE IN THE DANGER ZONE. With less than 2 liters of water consumption a day in a hot environment you might not even be able to survive a week. Please seek help immediatly and abort this camping trip if it even longer than a few days.")
 
 #Second MRE safety hazzards. 
-if 2.25<= daily_mre_ration:
+if 4 <= daily_mre_ration:
+    print("A daily MRE ration of " + str(daily_mre_ration)+ " exceeds the very healthy amount for an MRE ration and goes into the territory. " + str(daily_mre_ration) + " A 6 food 4 inch 200 lbs male with heavy daily intense exercise only requires around 3900 calories to maintain weight. If you are not bigger a 6'4 200 lbs man than this simply just unhealthy and will hurt your body. 4 or more daily MRE rations is 5000+ daily calories. This is simply past the range of neccessary for survival and is trending towards the levels of unhealthy eating. It is good to have extra, but you shouldn't be eating all of them")
+
+elif 2.25<= daily_mre_ration:
     print("A daily MRE ration of " + str(daily_mre_ration) + " is a very healthy MRE ration and sits near the daily recommend 2.5 for adult hikers for food and nutrition intake. 2.5 MRE's a day is arount 3125 calroies which is very healthy for campers and hikers all alike. 3125 calories lets adults function at a high level as the have an adequite amount of calories needed for survival in the wilderness and other camping situations.")
 
 elif 1.5 <= daily_mre_ration < 2.25:
@@ -115,9 +121,19 @@ elif 1.5 <= daily_mre_ration < 2.25:
 else:
     print("A daily MRE intake " + str(daily_mre_ration) + " is [bold red on black]EXREMELY RISKY FOR ALL OUTDOOR ACTVITIES[/]. An average daily MRE intake of less than 1.5 MRE's is well under the amount of maintaince calories needed for both men and womne. Males on average require 2500 calories for maintanence and women need around 2000 daily calroies. 1.5 or less MRE's have less than 1875 calories. This is much lower than the male recommended daily caroies and lower than the female recommended calories. When it is recommended to eat more during a camping/hiking triip you are eating considerbly less. This will lead to a lot of extra sideffects and over time may lead to death. PLEASE SEEK HELP and condiering aborting this camping trip or buying more MRE's immediately.")
 
+water_needed = ""
+mre_needed = ""
 #Next we will calculate what IS needed to for healthy circumstances 
 if daily_water_ration< 6 or daily_mre_ration < 2.25:
-    extra = get_yes_no("Do you want to calculate how much extra materials you would need to have a healthy safe camping trip? ")
+    if daily_water_ration < 6:
+        water_needed = "bottles of water"
+    if daily_mre_ration < 2.25:
+        mre_needed = "MRE's"
+    if daily_water_ration < 2.25 and daily_water_ration < 6: 
+        water_needed = "bottles of water and "
+        mre_needed = "MRE's"
+
+    extra = get_yes_no("Do you want to calculate how much " + water_needed + mre_needed + " you would need \nto have a healthy safe camping trip? ")
 
     if extra == False: 
         print("[bold blue on black] Thank you so much for using Survival Tracker[/]")
@@ -145,10 +161,22 @@ if daily_water_ration< 6 or daily_mre_ration < 2.25:
     print(tabulate(data_recommended_amount_of_water, headers= header_recommended_amount_of_water, tablefmt= "grid"))
 
     print("please consider buying these extra materials for your camping trip to stay safe and healthy, it is imperative that you are prepared and ready for this trip")
+elif daily_mre_ration > 4 or daily_water_ration > 12: 
+
+    if daily_water_ration > 12:
+        water_needed = "bottles of water"
+    if daily_mre_ration > 4:
+        mre_needed = "MRE's"
+    if daily_water_ration < 2.25 and daily_water_ration < 6: 
+        water_needed = "bottles of water and "
+        mre_needed = "MRE's"
+
+    excess = get_yes_no("Do you want to calculate how much excess " + water_needed + mre_needed + " you have? ")
+
+    if excess == False:
+        print("[bold blue on black] Thank you so much for using Survival Tracker[/]")
+        exit()
     
-#goodbye message for people who are healthy in both categories.
+
 else: 
-    print("[bold blue on black] Thank you so much for using Surival Tracker[/]")
-
-
-
+        print("[bold blue on black] Thank you so much for using Surival Tracker[/]")
