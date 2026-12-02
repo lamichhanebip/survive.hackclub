@@ -25,6 +25,11 @@ The messages are carefully written and the unhealthy ones are especially given p
 
 Next survival tracker asks you if you want to see what extra materials you would need to have a safe camping trip. Note this question is only asked if you are not healthy in both categories and you are in adequite or unhealty. If you are healthy in both categories you are just served with a "Thank you so much for using Survival Tracker" Message. If you are adequate or unhealthy in any of the categories and you say yes to the question the computer will calculate what resouces you need. It does this by multiplying the days you are camping by the amount of people who you are camping with and finally multiplying by the healthy amount for the resources and displaying it on a cool graph.
 
+Finally the survival tracker asks if you want to see the excess materials you have. In camping it is necessary to carry backup materials but too much backup materials can be tiresome and not really the best in a long camping trip. The most efficient way to camp is to carry what you need and just a little extra. The problem is when people go camping they can often carry too much extra if they are unexpereinced. Survival tracker subtracts how much they need and a little extra for their group/population size and trip length from the amount brought to estimate how much is excess and not necssessary. 
+
+At the end of the program you are greated with a nice welcome text. 
+Thank you for reading!
+
 Getting Started: 
 to run survivaltracker.py you need to have a computer that can run python, you need to also use your terminal to install tabulate from tabulate, w2n from word2number, and finally print from rich.
 
@@ -40,7 +45,7 @@ Bipul Lamichhane
 @lamichhanebip
 
 Version History 
-    1.0 inital release
+    1.0 inital release 
 
 Liscence: 
 anyone can use this program just make sure to shout me out if you do!
