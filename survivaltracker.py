@@ -23,6 +23,25 @@ def get_number(prompt):
 
         return value
 
+def get_number_not0(prompt):
+    while True: 
+        userinput = input(prompt)
+        
+        try:
+            value = float(userinput)
+        except ValueError:
+            try: 
+                value = float(w2n.word_to_num(userinput))
+            except ValueError: 
+                print("Incorrect Syntax, please either enter or correctly spell a number")
+                continue 
+        
+        if value <= 0: 
+            print("The value is less then or equal to zero, this should not occur, please try again")
+            continue
+
+        return value
+
 #Defination of a function that will make it sure I get a yes or no 
 def get_yes_no(prompt):
     while True: 
@@ -38,7 +57,7 @@ def get_yes_no(prompt):
 #defining variables to measure how long we can survive.
 bottles_of_water = get_number("How many 500ml water bottles do you have? ")
 amount_of_mres = get_number("How many MREs do you have ")
-amount_of_people = int(get_number("How many extra people are you camping with "))
+amount_of_people = 1+int(get_number("How many extra people are you camping with "))
 
 #defining paramaters for survival 
 healthy_water_days = round(bottles_of_water/(6*amount_of_people),1)
@@ -58,10 +77,11 @@ data_days = [
 headers_days = ["Wellness","Days Survived", "Wellness", "Days Survived"]
 
 print(tabulate(data_days, headers = headers_days, tablefmt="grid" ))
-print("*this graph was made by rounding to the nearest tenth for " + str(int(amount_of_people+1)) + " individuals")
+print("*this graph was made by rounding to the nearest tenth for " + str(int(amount_of_people)) + " individuals")
 
 #Next we calculate perperson rations 
-Planned_Camp = get_number("How much days are you planning on camping? ")
+Planned_Camp = get_number_not0("How many days are you planning on camping? ")
+
 
 daily_water_ration = round(bottles_of_water/(Planned_Camp* amount_of_people),1)
 daily_mre_ration = round(amount_of_mres/(Planned_Camp* amount_of_people),1)
@@ -78,7 +98,7 @@ print(tabulate(data_daily_ration, headers= headers_daily_ration, tablefmt="grid"
 print("[bold black on yellow]IMPORTANT SAFETY DISCLOSURES PLEASE READ [/]")
 
 #First water safety hazzards. 
-if daily_water_ration >= 5.5:
+if daily_water_ration >= 6:
     print("A daily water ration of " + str(daily_water_ration) + " is a very healthy daily water bottle ration. In hiking situations it is expected to burn more water in sweat daily then usual, so it is often recommend to have 3+ liters of water to make sure you are able to survive the harsh conditions, great job packing!")
 elif 4 <= daily_water_ration < 6:
     print("A daily water ration of " + str(daily_water_ration) + " is a adequete maintance level for water intake. In hiking situations it is expected to burn more water in sweat and other activities than usual, you are right under this level. Please consider finding more water or you will find yourself often thirsty. More imporatntly at this level make sure you are properly rationing as if you are not you could be at risk of a lot of problems.")
@@ -100,16 +120,16 @@ if daily_water_ration< 6 or daily_mre_ration < 2.25:
     extra = get_yes_no("Do you want to calculate how much extra materials you would need to have a healthy safe camping trip? ")
 
     if extra == False: 
-        print("[bold blue on black] Thank you so much for using Surival Tracker[/]")
+        print("[bold blue on black] Thank you so much for using Survival Tracker[/]")
         exit()
 
     water_needed_healthy = 0 
     mre_needed_healthy = 0 
     if daily_water_ration < 6:
-        water_needed_healthy = (Planned_Camp * 6 * amount_of_people) - bottles_of_water
+        water_needed_healthy = round((Planned_Camp * 6 * amount_of_people) - bottles_of_water)
     
     if daily_mre_ration<2.25:
-        mre_needed_healthy = (Planned_Camp * 2.5 * amount_of_people) - amount_of_mres
+        mre_needed_healthy = round((Planned_Camp * 2.5 * amount_of_people) - amount_of_mres,1)
 
     if extra == True:
         print("Based on your inputs of bringing " + str(bottles_of_water) + " and " + str(amount_of_mres) + " here are our recommendations for what you should buy for a healthy safe camping trip.")
@@ -119,9 +139,8 @@ if daily_water_ration< 6 or daily_mre_ration < 2.25:
         ["Amount of MREs", mre_needed_healthy]
     ]
 
-    header_recommended_amount_of_water = [
-        ['Needed', 'Amount Needed']
-    ]
+    header_recommended_amount_of_water = ['Resource Needed','Amount Needed']
+    
 
     print(tabulate(data_recommended_amount_of_water, headers= header_recommended_amount_of_water, tablefmt= "grid"))
 
