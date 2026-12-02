@@ -129,7 +129,7 @@ if daily_water_ration< 6 or daily_mre_ration < 2.25:
         water_needed = "bottles of water"
     if daily_mre_ration < 2.25:
         mre_needed = "MRE's"
-    if daily_water_ration < 2.25 and daily_water_ration < 6: 
+    if daily_mre_ration < 2.25 and daily_water_ration < 6: 
         water_needed = "bottles of water and "
         mre_needed = "MRE's"
 
@@ -161,13 +161,19 @@ if daily_water_ration< 6 or daily_mre_ration < 2.25:
     print(tabulate(data_recommended_amount_of_water, headers= header_recommended_amount_of_water, tablefmt= "grid"))
 
     print("please consider buying these extra materials for your camping trip to stay safe and healthy, it is imperative that you are prepared and ready for this trip")
-elif daily_mre_ration > 4 or daily_water_ration > 12: 
 
-    if daily_water_ration > 12:
+    if not daily_mre_ration >= 4 and not daily_water_ration >= 12: 
+        print("[bold blue on black] Thank you so much for using Surival Tracker[/]")
+
+water_needed= ""
+mre_needed = ""
+if daily_mre_ration >= 4 or daily_water_ration >= 12: 
+
+    if daily_water_ration >= 12:
         water_needed = "bottles of water"
-    if daily_mre_ration > 4:
+    if daily_mre_ration >= 4:
         mre_needed = "MRE's"
-    if daily_water_ration < 2.25 and daily_water_ration < 6: 
+    if daily_mre_ration >= 4 and daily_water_ration >= 12: 
         water_needed = "bottles of water and "
         mre_needed = "MRE's"
 
@@ -176,7 +182,29 @@ elif daily_mre_ration > 4 or daily_water_ration > 12:
     if excess == False:
         print("[bold blue on black] Thank you so much for using Survival Tracker[/]")
         exit()
-    
 
-else: 
-        print("[bold blue on black] Thank you so much for using Surival Tracker[/]")
+    mre_excess = 0 
+    water_excess = 0 
+    if daily_mre_ration >= 4: 
+        mre_excess = round(amount_of_mres - (2.5 * Planned_Camp * amount_of_people) ,1) 
+
+    if daily_water_ration >= 12:
+        water_excess = round(bottles_of_water - (6 * Planned_Camp * amount_of_people), 1) 
+
+    print("Based on your inputs of bringing " + str(bottles_of_water) + " and " + str(amount_of_mres) + " here is our calculation of how much excess you have")
+
+    data_excess = [
+        ["Bottles of Water", water_excess],
+        ["Amount of MREs", mre_excess]
+    ]
+
+    header_excess = ['Resource',"Amount of Resource"]
+
+    print(tabulate(data_excess, headers= header_excess, tablefmt='grid'))
+
+    print("We know that having excess is safe but here is our project excess. If needed please cut down on the items you are planning to bring to this camping trimp.")
+
+    print("[bold blue on black] Thank you so much for using Surival Tracker[/]")
+
+if not daily_mre_ration >= 4 and not daily_water_ration >= 12 and not daily_water_ration< 6 and not daily_mre_ration < 2.25:
+    print("[bold blue on black] Thank you so much for using Surival Tracker[/]")
